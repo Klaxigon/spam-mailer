@@ -3,26 +3,22 @@ import ssl
 from email.message import EmailMessage
 import time
 
-sender_email = "vxjybudvshhybdjybusuhy@gmail.com"
-receiver_email = "annecke@bbs1-md.de"
-password = "aloyvvgejzmvysxx"
+sender_email = ""
+receiver_email = ""
+password = ""
 
 context = ssl.create_default_context()
 
 for i in range(100):
     msg = EmailMessage()
-    msg["Subject"] = "Systemmeldung"
+    msg["Subject"] = "Lorem ipsum"
     msg["From"] = sender_email
     msg["To"] = receiver_email
 
     msg.set_content(
-"""Microsoft Windows
+"""
+Lorem ipsum dolor sit amet, consectetur adipiscing elit  …
 
-Eine unerwartete Ausnahme ist in der Anwendung aufgetreten.
-
-Exception code: 0xc0000005
-
-Automatisch per E-Mail versendet.
 """
     )
 
@@ -31,4 +27,4 @@ Automatisch per E-Mail versendet.
         server.send_message(msg)
 
     print(f"Mail {i+1} gesendet")
-    time.sleep(0)  # Pause zwischen den Mails (kannst du auch auf 0 setzen)
+    time.sleep(0)
